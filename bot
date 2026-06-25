@@ -1,0 +1,63 @@
+import discord
+import random
+import os
+import requests
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'Hai fatto l\'accesso come {bot.user}')
+
+@bot.command()
+async def ciao(ctx):
+    await ctx.send(f'Ciao! Sono un bot {bot.user}!')
+
+@bot.command()
+async def heh(ctx, count_heh = 5):
+    await ctx.send("he" * count_heh)
+@bot.command()
+async def mem(ctx):
+    img_name=random.choice(os.listdir('images'))
+    with open(f'images/{img_name}', 'rb') as f:
+            picture = discord.File(img_name)
+   # Possiamo quindi inviare questo file come parametro!
+    await ctx.send(file=picture)
+def get_fox_image_url():    
+    url = 'https://randomfox.ca/floof/'
+    res = requests.get(url)
+    data = res.json()
+    return data['image']
+
+
+@bot.command()
+async def fox(ctx):
+    image_url = get_fox_image_url()
+    await ctx.send(image_url)
+@bot.command()
+async def curiosità(ctx):
+    glo=['Lo sapevi che il fungo Pestalotiopsis microspora riesce a digerire e distruggere il poliuretano anche in totale assenza di ossigeno',
+                       "Lo sapevi che la sabbia è la seconda risorsa più consumata al mondo dopo l'acqua e la sua estrazione selvaggia distrugge i fiumi",
+                       'Lo sapevi che il rumore delle navi commerciali impedisce alle balene di comunicare a grandi distanze come facevano in passato',
+                       'Lo sapevi che la produzione tessile globale genera più emissioni di gas serra di tutti i voli e le navi messi insieme',
+                       'Lo sapevi che il 25'+'%'+' del metano umano deriva dalle perdite invisibili dei tubi di gas e dei pozzi di petrolio',
+                       "Lo sapevi che una balena accumula 33 tonnellate di CO₂ e, quando muore, la sequestra sul fondo dell'oceano per secoli",
+                       "Lo sapevi che l'asfalto caldo delle strade in estate rilascia sostanze tossiche e inquina l'aria quanto i tubi di scappamento",
+                       "Lo sapevi che l'estrazione di litio per auto elettriche ad Atacama prosciuga il 65"+'%'+" dell'acqua totale della regione",
+                       'Lo sapevi che i pannelli solari dismessi produrranno milioni di tonnellate di rifiuti entro il 2050 e il loro riciclo chimico è ancora difficilissimo',
+                       'Lo sapevi che il "greenwashing algoritmico" usa le intelligenze artificiali per nascondere i dati sull'+'inquinamento aziendale nei report ufficiali',
+                       "Lo sapevi che l'estrazione di oro illegale in Amazzonia riversa nei fiumi tonnellate di mercurio avvelenando la catena alimentare dei pesci",
+                       'Lo sapevi che le navi cargo bruciano olio combustibile pesante che rilascia zolfo creando piogge acide direttamente sopra gli oceani',
+                       "Lo sapevi che la deforestazione distrugge i virus latenti nella giungla facilitando il salto di specie verso l'uomo",
+                       "Lo sapevi che l'inquinamento luminoso globale impedisce agli insetti impollinatori notturni di trovare i fiori e riprodursi",
+                       "Lo sapevi che i pneumatici delle auto consumandosi sull'asfalto producono la seconda causa di microplastiche totali nell'oceano",
+                       "Lo sapevi che la fusione del permafrost artico sta liberando nell'aria antichi batteri rimasti congelati per millenni",
+                       "Lo sapevi che i condizionatori d'aria globali consumano circa il 10"+"%"+ " dell'elettricità mondiale e il loro calore di scarico surriscalda le città"]
+    con =random.choice(glo)
+    await ctx.send(con)
+
+bot.run("")
